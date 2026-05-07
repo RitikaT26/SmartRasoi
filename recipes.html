@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartRasoi - Meal Suggester</title>
+    <meta name="description" content="Discover healthy recipes based on your SmartRasoi inventory.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <span class="logo-icon">🌿</span> SmartRasoi
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inventory</a></li>
+                <li><a href="recipes.html" class="active">Recipes</a></li>
+                <li><a href="vitals.html">Vitals</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1 class="page-title reveal">Meal Suggester</h1>
+        
+        <div class="recipe-grid">
+            <!-- Recipe 1 -->
+            <div class="card recipe-card reveal">
+                <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=500&q=80" alt="Dal Makhani" class="recipe-img">
+                <div class="recipe-tags">
+                    <span class="tag">High Protein</span>
+                    <span class="tag">Traditional</span>
+                </div>
+                <h2>Hearty Moong Daal</h2>
+                <p style="color: var(--color-dark-gray); margin-bottom: 1rem;">A comforting bowl of protein-rich lentils, perfect with fresh whole wheat roti.</p>
+                <button class="btn">View Recipe</button>
+            </div>
+
+            <!-- Recipe 2 -->
+            <div class="card recipe-card reveal" style="animation-delay: 0.1s;">
+                <img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=500&q=80" alt="Palak Paneer" class="recipe-img">
+                <div class="recipe-tags">
+                    <span class="tag">Healthy</span>
+                    <span class="tag">Iron Rich</span>
+                </div>
+                <h2>Palak Paneer</h2>
+                <p style="color: var(--color-dark-gray); margin-bottom: 1rem;">Fresh spinach puree cooked with soft paneer cubes and light aromatic spices.</p>
+                <button class="btn">View Recipe</button>
+            </div>
+
+            <!-- Recipe 3 -->
+            <div class="card recipe-card reveal" style="animation-delay: 0.2s;">
+                <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=500&q=80" alt="Chicken Curry" class="recipe-img">
+                <div class="recipe-tags">
+                    <span class="tag">Leftovers</span>
+                    <span class="tag">Keto Friendly</span>
+                </div>
+                <h2 id="leftover-chicken">Lean Chicken Masala</h2>
+                <p style="color: var(--color-dark-gray); margin-bottom: 1rem;">A low-carb, high-protein chicken breast cooked in a minimal tomato-onion gravy.</p>
+                <button class="btn">View Recipe</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Floating Chat -->
+    <div class="fab" id="chat-fab">💬</div>
+    
+    <div class="chat-window" id="chat-window">
+        <div class="chat-header">
+            <span>SmartRasoi Assistant</span>
+            <span class="close-chat" id="close-chat">✖</span>
+        </div>
+        <div class="chat-body" id="chat-body">
+            <div class="chat-message message-bot">
+                Looking for recipe inspiration? Try asking for something "healthy" or "traditional".
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="chat-input-field" placeholder="Ask about recipes...">
+            <button id="send-chat-btn">Send</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartRasoi - Digital Inventory</title>
+    <meta name="description" content="Manage your kitchen inventory and track your calories with SmartRasoi.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <span class="logo-icon">🌿</span> SmartRasoi
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Inventory</a></li>
+                <li><a href="recipes.html">Recipes</a></li>
+                <li><a href="vitals.html">Vitals</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1 class="page-title reveal">Your Digital Rasoi</h1>
+        
+        <div class="dashboard-grid">
+            <!-- Inventory Management -->
+            <div class="card reveal" style="animation-delay: 0.1s;">
+                <h2>Add Ingredients</h2>
+                <form id="add-ingredient-form">
+                    <div class="form-group">
+                        <select id="ingredient-select" required>
+                            <option value="">Select Ingredient...</option>
+                            <!-- Populated by JS -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <input type="number" id="ingredient-qty" placeholder="Quantity (grams)" min="1" required>
+                    </div>
+                    <button type="submit" class="btn">Add to Rasoi</button>
+                </form>
+
+                <h2 style="margin-top: 2rem;">Current Stock</h2>
+                <ul id="inventory-list" class="inventory-list">
+                    <!-- Populated by JS -->
+                    <li class="inventory-item" style="justify-content:center; color:var(--color-dark-gray);">Your Rasoi is empty.</li>
+                </ul>
+            </div>
+
+            <!-- Vitals Sidebar -->
+            <div class="card reveal" style="animation-delay: 0.2s;" id="vitals-card">
+                <h2>Live Vitals</h2>
+                <div class="vitals-summary">
+                    <div class="vital-stat">
+                        <span>Calories</span>
+                        <span class="vital-value" id="val-calories">0 kcal</span>
+                    </div>
+                    <div class="vital-stat">
+                        <span>Protein</span>
+                        <span class="vital-value" id="val-protein">0g</span>
+                    </div>
+                    <div class="vital-stat">
+                        <span>Carbs</span>
+                        <span class="vital-value" id="val-carbs">0g</span>
+                    </div>
+                </div>
+                
+                <div class="health-grade">
+                    <h3>Health Grade</h3>
+                    <div class="grade-circle" id="health-grade-val">-</div>
+                    <p style="font-size: 0.9rem; color: var(--color-dark-gray);">Based on your current stock mix.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Floating Chat -->
+    <div class="fab" id="chat-fab">💬</div>
+    
+    <div class="chat-window" id="chat-window">
+        <div class="chat-header">
+            <span>SmartRasoi Assistant</span>
+            <span class="close-chat" id="close-chat">✖</span>
+        </div>
+        <div class="chat-body" id="chat-body">
+            <div class="chat-message message-bot">
+                Namaste! I'm your Rasoi AI. Ask me about healthy options or what to make with your leftovers!
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="chat-input-field" placeholder="Ask about recipes...">
+            <button id="send-chat-btn">Send</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

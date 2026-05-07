@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartRasoi - Vitals Tracker</title>
+    <meta name="description" content="Track your daily nutrition and caloric intake with SmartRasoi.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <span class="logo-icon">🌿</span> SmartRasoi
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inventory</a></li>
+                <li><a href="recipes.html">Recipes</a></li>
+                <li><a href="vitals.html" class="active">Vitals</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1 class="page-title reveal">Calorie Tracker</h1>
+        
+        <div class="card reveal" style="max-width: 600px; margin: 0 auto;">
+            <h2 style="text-align: center;">Daily Macro Summary</h2>
+            <p style="text-align: center; color: var(--color-dark-gray); margin-bottom: 2rem;">Based on your current SmartRasoi stock.</p>
+            
+            <div class="vitals-summary" style="font-size: 1.2rem;">
+                <div class="vital-stat" style="border-bottom: 1px solid #eee; padding-bottom: 1rem;">
+                    <span>Total Energy</span>
+                    <span class="vital-value" id="val-calories" style="color: var(--color-healthy-green);">0 kcal</span>
+                </div>
+                <div class="vital-stat" style="border-bottom: 1px solid #eee; padding-bottom: 1rem;">
+                    <span>Protein Focus</span>
+                    <span class="vital-value" id="val-protein">0g</span>
+                </div>
+                <div class="vital-stat" style="border-bottom: 1px solid #eee; padding-bottom: 1rem;">
+                    <span>Carbohydrates</span>
+                    <span class="vital-value" id="val-carbs">0g</span>
+                </div>
+            </div>
+            
+            <div class="health-grade">
+                <h3>Overall Health Grade</h3>
+                <div class="grade-circle" id="health-grade-val" style="width: 120px; height: 120px; font-size: 3.5rem;">-</div>
+            </div>
+            
+            <div style="margin-top: 2rem; text-align: center;">
+                <a href="index.html" class="btn" style="width: auto;">Update Inventory</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Floating Chat -->
+    <div class="fab" id="chat-fab">💬</div>
+    
+    <div class="chat-window" id="chat-window">
+        <div class="chat-header">
+            <span>SmartRasoi Assistant</span>
+            <span class="close-chat" id="close-chat">✖</span>
+        </div>
+        <div class="chat-body" id="chat-body">
+            <div class="chat-message message-bot">
+                Need help balancing your macros? Ask me what you should add to improve your Health Grade!
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="chat-input-field" placeholder="Ask about health...">
+            <button id="send-chat-btn">Send</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
